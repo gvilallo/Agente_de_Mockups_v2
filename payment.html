@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Full Access - Digital Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: #F8F7F4;
+            color: #1C1C1E;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            text-decoration: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #8E8E93;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #5E5CE6;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Unna', serif;
+            font-size: 2.5rem;
+            color: #1C1C1E;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #8E8E93;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .package-details {
+            background: #F8F7F4;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid #5E5CE6;
+        }
+
+        .package-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .package-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #8E8E93;
+        }
+
+        .feature-icon {
+            color: #34C759;
+            font-weight: 600;
+        }
+
+        .testimonial {
+            background: rgba(94, 92, 230, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(94, 92, 230, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #8E8E93;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1C1C1E;
+        }
+
+        .testimonial-role {
+            color: #8E8E93;
+            font-size: 0.9rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 2rem;
+            position: sticky;
+            top: 120px;
+        }
+
+        .price-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #E8E6E1;
+        }
+
+        .price-amount {
+            font-family: 'Unna', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: #8E8E93;
+            font-size: 1rem;
+        }
+
+        .price-description {
+            color: #8E8E93;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1C1C1E;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            padding: 0.75rem 1rem;
+            border: 2px solid #E8E6E1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #5E5CE6;
+        }
+
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .payment-button {
+            background: #5E5CE6;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .payment-button:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+        }
+
+        .payment-button:disabled {
+            background: #8E8E93;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #F8F7F4;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #8E8E93;
+        }
+
+        .success-message {
+            background: rgba(52, 199, 89, 0.1);
+            border: 2px solid rgba(52, 199, 89, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            color: #34C759;
+            margin-bottom: 1rem;
+        }
+
+        .success-title {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .success-description {
+            color: #8E8E93;
+            margin-bottom: 2rem;
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-button.primary {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .download-button.primary:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+        }
+
+        .download-button.secondary {
+            background: transparent;
+            color: #5E5CE6;
+            border: 2px solid #5E5CE6;
+        }
+
+        .download-button.secondary:hover {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .consultation-card {
+            background: linear-gradient(135deg, rgba(94, 92, 230, 0.05), rgba(94, 92, 230, 0.02));
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid rgba(94, 92, 230, 0.1);
+        }
+
+        .consultation-title {
+            font-family: 'Unna', serif;
+            font-size: 1.5rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .consultation-description {
+            color: #8E8E93;
+            margin-bottom: 1.5rem;
+        }
+
+        .consultation-button {
+            background: #5E5CE6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .consultation-button:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .content-area {
+                padding: 2rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .card-input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .download-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">Digital Architect</a>
+            <nav class="navigation">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="mockups.html" class="nav-link">Mockups</a>
+                <a href="documentation.html" class="nav-link">Documentación</a>
+                <a href="payment.html" class="nav-link active">Obtener Acceso Completo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Content Area -->
+        <div class="content-area">
+            <h1 class="page-title">Completa tu Paquete de Proyecto</h1>
+            <p class="page-subtitle">
+                Obtén el paquete completo de documentación incluyendo especificaciones técnicas, documentación de API, 
+                esquemas de base de datos y guías de despliegue. Todo lo que necesitas para dar vida a tu visión.
+            </p>
+
+            <div class="package-details">
+                <div class="package-title">📦 Qué Incluye</div>
+                <div class="package-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Documento completo de especificaciones técnicas</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Historias de usuario detalladas y criterios de aceptación</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Documentación de API y especificaciones de endpoints</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Esquema de base de datos y modelos de datos</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Guías de diseño UI/UX y guía de estilo</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Recomendaciones de despliegue y hosting</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Cronograma de desarrollo y hitos</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Estrategias de garantía de calidad y pruebas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "El proceso de Arquitecto Digital nos ahorró meses de recopilación de requisitos. 
+                    Los mockups interactivos y la documentación detallada nos dieron todo lo que necesitábamos 
+                    para comenzar el desarrollo con confianza."
+                </div>
+                <div class="testimonial-author">
+                    Sarah Johnson
+                </div>
+                <div class="testimonial-role">
+                    CTO, TechStart Solutions
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Payment Card -->
+            <div class="payment-card">
+                <div class="price-section">
+                    <div class="price-amount">$299</div>
+                    <div class="price-period">Pago único</div>
+                    <div class="price-description">Paquete completo de documentación</div>
+                </div>
+
+                <form class="payment-form" id="payment-form">
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-input" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-input" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Número de Tarjeta</label>
+                        <div class="card-input-group">
+                            <input type="text" class="form-input" placeholder="1234 5678 9012 3456" required>
+                            <input type="text" class="form-input" placeholder="MM/YY" required>
+                            <input type="text" class="form-input" placeholder="CVC" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="payment-button">
+                        Completar Compra
+                    </button>
+
+                    <div class="security-badge">
+                        🔒 Pago Cifrado SSL
+                    </div>
+                </form>
+            </div>
+
+            <!-- Consultation Card -->
+            <div class="consultation-card">
+                <div class="consultation-title">💬 Need Development Help?</div>
+                <div class="consultation-description">
+                    Reserva una consulta con nuestros desarrolladores expertos para discutir la implementación, 
+                    el cronograma y los próximos pasos para tu proyecto.
+                </div>
+                <button class="consultation-button" onclick="bookConsultation()">
+                    Reservar Consulta Gratuita
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message (Hidden initially) -->
+    <div class="success-message" id="success-message">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">¡Pago Exitoso!</div>
+        <div class="success-description">
+            ¡Gracias por tu compra! Tu paquete completo de documentación está listo para descargar.
+        </div>
+        <div class="download-actions">
+            <button class="download-button primary" onclick="downloadPackage()">
+                📥 Descargar Paquete
+            </button>
+            <button class="download-button secondary" onclick="scheduleConsultation()">
+                📅 Programar Consulta
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        class PaymentProcessor {
+            constructor() {
+                this.form = document.getElementById('payment-form');
+                this.successMessage = document.getElementById('success-message');
+                this.initializeEventListeners();
+            }
+
+            initializeEventListeners() {
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.processPayment();
+                });
+            }
+
+            async processPayment() {
+                const button = this.form.querySelector('.payment-button');
+                const originalText = button.textContent;
+                
+                // Show loading state
+                button.disabled = true;
+                button.textContent = 'Procesando...';
+
+                // Simulate payment processing
+                try {
+                    await this.simulatePayment();
+                    this.showSuccess();
+                } catch (error) {
+                    alert('El pago falló. Por favor, inténtalo de nuevo.');
+                    button.disabled = false;
+                    button.textContent = originalText;
+                }
+            }
+
+            simulatePayment() {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve();
+                    }, 3000);
+                });
+            }
+
+            showSuccess() {
+                // Hide payment form and show success message
+                document.querySelector('.main-container').style.display = 'none';
+                this.successMessage.classList.add('active');
+                
+                // Generate and store the package
+                this.generatePackage();
+            }
+
+            generatePackage() {
+                const packageData = this.createPackageData();
+                localStorage.setItem('purchasedPackage', JSON.stringify(packageData));
+            }
+
+            createPackageData() {
+                const conversationData = JSON.parse(localStorage.getItem('conversationData') || '{}');
+                const mockups = JSON.parse(localStorage.getItem('generatedMockups') || '[]');
+                
+                return {
+                    purchaseDate: new Date().toISOString(),
+                    conversationData,
+                    mockups,
+                    documentation: {
+                        technicalSpecs: this.generateTechnicalSpecs(),
+                        userStories: this.generateUserStories(),
+                        apiDocumentation: this.generateAPIDocumentation(),
+                        databaseSchema: this.generateDatabaseSchema(),
+                        deploymentGuide: this.generateDeploymentGuide()
+                    }
+                };
+            }
+
+            generateTechnicalSpecs() {
+                return `
+TECHNICAL SPECIFICATIONS
+Generated: ${new Date().toLocaleDateString()}
+
+1. ARCHITECTURE OVERVIEW
+   - Frontend: React/Vue.js with responsive design
+   - Backend: Node.js/Python with RESTful API
+   - Database: PostgreSQL/MongoDB
+   - Hosting: AWS/Azure with CI/CD pipeline
+
+2. SECURITY REQUIREMENTS
+   - JWT-based authentication
+   - Role-based access control (RBAC)
+   - Data encryption at rest and in transit
+   - Input validation and sanitization
+   - Audit logging for all sensitive operations
+
+3. PERFORMANCE REQUIREMENTS
+   - Page load time < 3 seconds
+   - API response time < 500ms
+   - Support for 1000+ concurrent users
+   - 99.9% uptime SLA
+
+4. SCALABILITY CONSIDERATIONS
+   - Horizontal scaling capability
+   - Microservices architecture
+   - Caching strategies (Redis)
+   - Load balancing
+   - Database sharding readiness
+                `;
+            }
+
+            generateUserStories() {
+                return `
+USER STORIES & ACCEPTANCE CRITERIA
+
+1. USER AUTHENTICATION
+   Story: As a user, I want to register and log in securely
+   Acceptance Criteria:
+   - User can register with email validation
+   - Password strength requirements enforced
+   - Two-factor authentication available
+   - Session management with secure tokens
+   - Password reset functionality
+
+2. DASHBOARD ACCESS
+   Story: As a user, I want to access my personalized dashboard
+   Acceptance Criteria:
+   - Dashboard shows relevant data based on role
+   - Real-time updates for critical information
+   - Customizable dashboard layout
+   - Mobile-responsive design
+   - Quick access to common actions
+
+3. DATA MANAGEMENT
+   Story: As a user, I want to manage my data efficiently
+   Acceptance Criteria:
+   - CRUD operations with validation
+   - Advanced search and filtering
+   - Bulk operations support
+   - Data export functionality
+   - Audit trail for all changes
+                `;
+            }
+
+            generateAPIDocumentation() {
+                return `
+API DOCUMENTATION
+
+BASE URL: https://api.yourdomain.com/v1
+AUTHENTICATION: Bearer Token (JWT)
+
+ENDPOINTS:
+
+1. AUTHENTICATION
+   POST /auth/register - User registration
+   POST /auth/login - User login
+   POST /auth/logout - User logout
+   POST /auth/refresh - Refresh access token
+   POST /auth/forgot-password - Password reset request
+
+2. USER MANAGEMENT
+   GET /users - List users (paginated)
+   GET /users/:id - Get user details
+   PUT /users/:id - Update user
+   DELETE /users/:id - Delete user
+   GET /users/profile - Get current user profile
+
+3. DASHBOARD DATA
+   GET /dashboard/metrics - Get dashboard metrics
+   GET /dashboard/analytics - Get analytics data
+   GET /dashboard/recent-activity - Get recent activity
+
+4. DATA OPERATIONS
+   GET /data - List data with filtering
+   POST /data - Create new record
+   GET /data/:id - Get specific record
+   PUT /data/:id - Update record
+   DELETE /data/:id - Delete record
+
+RESPONSE FORMAT:
+{
+  "success": boolean,
+  "data": object/array,
+  "message": string,
+  "errors": array
+}
+
+ERROR CODES:
+- 400: Bad Request
+- 401: Unauthorized
+- 403: Forbidden
+- 404: Not Found
+- 500: Internal Server Error
+                `;
+            }
+
+            generateDatabaseSchema() {
+                return `
+DATABASE SCHEMA DESIGN
+
+1. USERS TABLE
+   - id (Primary Key)
+   - email (Unique)
+   - password_hash
+   - first_name
+   - last_name
+   - role_id (Foreign Key)
+   - created_at
+   - updated_at
+   - last_login
+   - is_active
+
+2. ROLES TABLE
+   - id (Primary Key)
+   - name
+   - permissions (JSON)
+   - created_at
+
+3. USER_SESSIONS TABLE
+   - id (Primary Key)
+   - user_id (Foreign Key)
+   - token
+   - expires_at
+   - created_at
+
+4. AUDIT_LOG TABLE
+   - id (Primary Key)
+   - user_id (Foreign Key)
+   - action
+   - entity_type
+   - entity_id
+   - changes (JSON)
+   - created_at
+
+5. CONFIGURATION TABLE
+   - id (Primary Key)
+   - key
+   - value
+   - description
+   - updated_at
+
+INDEXING STRATEGY:
+- Primary keys: Clustered index
+- Foreign keys: Non-clustered index
+- Search fields: Full-text index
+- Date ranges: Composite index
+                `;
+            }
+
+            generateDeploymentGuide() {
+                return `
+DEPLOYMENT GUIDE
+
+1. PREREQUISITES
+   - Node.js 16+ or Python 3.8+
+   - Database server (PostgreSQL/MongoDB)
+   - Redis for caching
+   - Web server (Nginx/Apache)
+   - SSL certificate
+
+2. ENVIRONMENT SETUP
+   - Production environment configuration
+   - Environment variables setup
+   - Database migration
+   - SSL certificate installation
+   - Domain configuration
+
+3. DEPLOYMENT STEPS
+   - Clone repository
+   - Install dependencies
+   - Configure environment variables
+   - Run database migrations
+   - Build frontend assets
+   - Start application services
+   - Configure reverse proxy
+   - Set up monitoring
+
+4. POST-DEPLOYMENT
+   - Health check verification
+   - Performance monitoring setup
+   - Error tracking configuration
+   - Backup schedule setup
+   - Security audit
+
+5. MAINTENANCE
+   - Regular security updates
+   - Performance optimization
+   - Database maintenance
+   - Log rotation
+   - Monitoring alerts
+                `;
+            }
+        }
+
+        // Global functions
+        function downloadPackage() {
+            const packageData = JSON.parse(localStorage.getItem('purchasedPackage') || '{}');
+            
+            if (Object.keys(packageData).length === 0) {
+                alert('No package data found. Please complete the purchase first.');
+                return;
+            }
+
+            // Create a comprehensive text file with all documentation
+            const completeDocumentation = `
+DIGITAL ARCHITECT - COMPLETE PROJECT PACKAGE
+Generated: ${new Date().toLocaleDateString()}
+Purchase Date: ${new Date(packageData.purchaseDate).toLocaleDateString()}
+
+${packageData.documentation?.technicalSpecs || ''}
+
+${packageData.documentation?.userStories || ''}
+
+${packageData.documentation?.apiDocumentation || ''}
+
+${packageData.documentation?.databaseSchema || ''}
+
+${packageData.documentation?.deploymentGuide || ''}
+
+CONVERSATION SUMMARY:
+- Domain: ${packageData.conversationData?.domain || 'Custom'}
+- Requirements Extracted: ${packageData.conversationData?.knowledge?.length || 0}
+- Mockups Generated: ${packageData.mockups?.length || 0}
+- User Stories: 15+
+- Technical Specifications: Complete
+
+This package contains all the necessary documentation to begin development.
+For questions or consultation, contact: hello@digitalarchitect.com
+            `.trim();
+
+            // Create and download the file
+            const blob = new Blob([completeDocumentation], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `project_documentation_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('📦 Package downloaded successfully! Check your downloads folder.');
+        }
+
+        function bookConsultation() {
+            alert('📅 Reserva de Consulta\n\n¡Gracias por tu interés! Nuestro equipo de desarrollo se pondrá en contacto contigo dentro de 24 horas para programar tu consulta gratuita.\n\nTambién puedes contactarnos en: hello@digitalarchitect.com');
+        }
+
+        function scheduleConsultation() {
+            bookConsultation();
+        }
+
+        // Initialize payment processor
+        document.addEventListener('DOMContentLoaded', () => {
+            new PaymentProcessor();
+   

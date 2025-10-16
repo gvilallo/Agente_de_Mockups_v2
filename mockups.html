@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Mockups - Digital Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: #F8F7F4;
+            color: #1C1C1E;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            text-decoration: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #8E8E93;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #5E5CE6;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Unna', serif;
+            font-size: 2.5rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #8E8E93;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .mockup-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .mockup-header {
+            background: linear-gradient(135deg, #5E5CE6, #4A48B8);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mockup-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .mockup-type {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+        }
+
+        .mockup-preview {
+            padding: 2rem;
+            min-height: 400px;
+            background: #F8F7F4;
+            position: relative;
+        }
+
+        .mockup-interactions {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #E8E6E1;
+            background: white;
+        }
+
+        .interactions-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .interaction-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .interaction-tag {
+            background: rgba(94, 92, 230, 0.1);
+            color: #5E5CE6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(94, 92, 230, 0.2);
+        }
+
+        .mockup-actions {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: white;
+            border-top: 1px solid #E8E6E1;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .action-button.primary {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .action-button.primary:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+        }
+
+        .action-button.secondary {
+            background: transparent;
+            color: #5E5CE6;
+            border: 2px solid #5E5CE6;
+        }
+
+        .action-button.secondary:hover {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .requirements-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .summary-title {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            color: #1C1C1E;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-category {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #5E5CE6;
+        }
+
+        .category-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .category-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .category-item {
+            color: #8E8E93;
+            font-size: 0.9rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(142, 142, 147, 0.1);
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, rgba(94, 92, 230, 0.05), rgba(94, 92, 230, 0.02));
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid rgba(94, 92, 230, 0.1);
+        }
+
+        .next-steps-title {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .next-steps-description {
+            color: #8E8E93;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .next-steps-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .step-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .step-button.primary {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .step-button.primary:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+        }
+
+        .step-button.secondary {
+            background: transparent;
+            color: #5E5CE6;
+            border: 2px solid #5E5CE6;
+        }
+
+        .step-button.secondary:hover {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        /* Mockup-specific styles */
+        .dashboard-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1C1C1E;
+        }
+
+        .dashboard-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .time-filter {
+            padding: 0.5rem 1rem;
+            border: 1px solid #E8E6E1;
+            border-radius: 6px;
+            background: white;
+            color: #1C1C1E;
+        }
+
+        .refresh-btn {
+            padding: 0.5rem 1rem;
+            background: #5E5CE6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .metric-card:hover {
+            border-color: #5E5CE6;
+            transform: translateY(-2px);
+        }
+
+        .metric-card.trend-up {
+            border-left: 4px solid #34C759;
+        }
+
+        .metric-card.trend-down {
+            border-left: 4px solid #FF3B30;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: #8E8E93;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .metric-card.trend-up .metric-change {
+            color: #34C759;
+        }
+
+        .metric-card.trend-down .metric-change {
+            color: #FF3B30;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .chart-section,
+        .activity-feed {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .chart-section h4,
+        .activity-feed h4 {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .chart-bars {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-end;
+            height: 100%;
+        }
+
+        .bar {
+            width: 30px;
+            background: linear-gradient(to top, #5E5CE6, #4A48B8);
+            border-radius: 4px 4px 0 0;
+            min-height: 20px;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .activity-icon {
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            background: #5E5CE6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-weight: 500;
+            color: #1C1C1E;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+            font-size: 0.85rem;
+            color: #8E8E93;
+        }
+
+        /* Communication mockup styles */
+        .communication-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .comm-header {
+            background: #5E5CE6;
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .comm-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .new-message-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .comm-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 400px;
+        }
+
+        .message-list {
+            border-right: 1px solid #E8E6E1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #E8E6E1;
+        }
+
+        .message-item:hover {
+            background: #F8F7F4;
+            border-color: #5E5CE6;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 0.25rem;
+        }
+
+        .message-subject {
+            color: #8E8E93;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #8E8E93;
+            float: right;
+        }
+
+        .message-preview {
+            font-size: 0.85rem;
+            color: #8E8E93;
+            line-height: 1.4;
+        }
+
+        .message-composer {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .composer-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .recipient-input,
+        .subject-input {
+            padding: 0.75rem;
+            border: 1px solid #E8E6E1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .message-textarea {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #E8E6E1;
+            border-radius: 6px;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            min-height: 120px;
+        }
+
+        .composer-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .attach-btn,
+        .template-btn {
+            padding: 0.5rem 1rem;
+            background: #F8F7F4;
+            color: #8E8E93;
+            border: 1px solid #E8E6E1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .send-btn {
+            padding: 0.5rem 1.5rem;
+            background: #5E5CE6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Admin mockup styles */
+        .admin-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .admin-header {
+            background: #5E5CE6;
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .add-user-btn,
+        .export-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .admin-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .user-table {
+            overflow-x: auto;
+        }
+
+        .user-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .user-table th,
+        .user-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #E8E6E1;
+        }
+
+        .user-table th {
+            background: #F8F7F4;
+            font-weight: 600;
+            color: #1C1C1E;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: rgba(52, 199, 89, 0.1);
+            color: #34C759;
+        }
+
+        .status-badge.inactive {
+            background: rgba(255, 59, 48, 0.1);
+            color: #FF3B30;
+        }
+
+        .status-badge.pending {
+            background: rgba(255, 149, 0, 0.1);
+            color: #FF9500;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.75rem;
+            margin: 0 0.25rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .action-btn.edit {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .action-btn.delete {
+            background: #FF3B30;
+            color: white;
+        }
+
+        .admin-sidebar {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .settings-section h4 {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(142, 142, 147, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-item label {
+            color: #1C1C1E;
+            font-weight: 500;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #5E5CE6;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .navigation {
+                gap: 1rem;
+            }
+
+            .mockup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mockup-preview {
+                min-height: 300px;
+            }
+
+            .dashboard-content,
+            .comm-content,
+            .admin-content {
+                grid-template-columns: 1fr;
+            }
+
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .next-steps-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">Digital Architect</a>
+            <nav class="navigation">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="mockups.html" class="nav-link active">Mockups</a>
+                <a href="documentation.html" class="nav-link">Documentación</a>
+                <a href="payment.html" class="nav-link">Obtener Acceso Completo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Tus Mockups Generados</h1>
+            <p class="page-subtitle">
+                Prototipos interactivos basados en nuestra conversación de extracción inteligente de requisitos
+            </p>
+        </div>
+
+        <!-- Requirements Summary -->
+        <div class="requirements-summary">
+            <h2 class="summary-title">📋 Requisitos Extraídos</h2>
+            <div class="requirements-grid" id="requirements-grid">
+                <!-- Requirements will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Mockup Grid -->
+        <div class="mockup-grid" id="mockup-grid">
+            <!-- Mockups will be populated by JavaScript -->
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <h2 class="next-steps-title">🚀 Próximos Pasos</h2>
+            <p class="next-steps-description">
+                ¡Tus mockups interactivos están listos! Ahora puedes descargar el paquete completo de documentación 
+                incluyendo especificaciones técnicas, historias de usuario y guías de desarrollo.
+            </p>
+            <div class="next-steps-actions">
+                <a href="payment.html" class="step-button primary">Descargar Paquete Completo</a>
+                <a href="documentation.html" class="step-button secondary">Ver Documentación</a>
+                <a href="index.html" class="step-button secondary">Comenzar Nuevo Proyecto</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="domain-knowledge.js"></script>
+    <script src="mockup-generator.js"></script>
+    <script>
+        class MockupViewer {
+            constructor() {
+                this.mockups = [];
+                this.conversationData = null;
+                this.loadData();
+                this.renderMockups();
+                this.renderRequirements();
+            }
+
+            loadData() {
+                // Load mockups and conversation data from localStorage
+                const mockupData = localStorage.getItem('generatedMockups');
+                const conversationData = localStorage.getItem('conversationData');
+                
+                if (mockupData) {
+                    this.mockups = JSON.parse(mockupData);
+                } else {
+                    // Generate sample mockups if no data exists
+                    this.mockups = this.generateSampleMockups();
+                }
+                
+                if (conversationData) {
+                    this.conversationData = JSON.parse(conversationData);
+                }
+            }
+
+            generateSampleMockups() {
+                // Generate sample mockups for demonstration
+                const generator = new MockupGenerator();
+                return generator.generateMockups('real_estate', {
+                    responses: [],
+                    knowledge: [],
+                    requirements: {}
+                }, 4);
+            }
+
+            renderMockups() {
+                const mockupGrid = document.getElementById('mockup-grid');
+                mockupGrid.innerHTML = '';
+
+                this.mockups.forEach((mockup, index) => {
+                    const mockupCard = this.createMockupCard(mockup, index);
+                    mockupGrid.appendChild(mockupCard);
+                });
+            }
+
+            createMockupCard(mockup, index) {
+                const card = document.createElement('div');
+                card.className = 'mockup-card';
+                card.innerHTML = `
+                    <div class="mockup-header">
+                        <div class="mockup-title">${mockup.title}</div>
+                        <div class="mockup-type">${mockup.type}</div>
+                    </div>
+                    <div class="mockup-preview">
+                        ${mockup.html}
+                    </div>
+                    <div class="mockup-interactions">
+                        <div class="interactions-title">
+                            🎯 Características Interactivas
+                        </div>
+                        <div class="interaction-list">
+                            ${mockup.interactions.map(interaction => 
+                                `<span class="interaction-tag">${interaction}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="mockup-actions">
+                        <button class="action-button primary" onclick="mockupViewer.interactWithMockup(${index})">
+                            Probar Demo Interactiva
+                        </button>
+                        <button class="action-button secondary" onclick="mockupViewer.downloadMockup(${index})">
+                            Descargar Especificaciones
+                        </button>
+                    </div>
+                `;
+                return card;
+            }
+
+            renderRequirements() {
+                const requirementsGrid = document.getElementById('requirements-grid');
+                
+                if (!this.conversationData) {
+                    // Show sample requirements
+                    requirementsGrid.innerHTML = this.getSampleRequirements();
+                    return;
+                }
+
+                const { requirements, knowledge, responses } = this.conversationData;
+                
+                const categories = {
+                    'Key Features': knowledge.filter(k => k.includes('feature') || k.includes('function')).slice(0, 5),
+                    'User Roles': knowledge.filter(k => k.includes('user') || k.includes('admin') || k.includes('role')).slice(0, 5),
+                    'Integrations': knowledge.filter(k => k.includes('integrate') || k.includes('connect') || k.includes('sync')).slice(0, 5),
+                    'Priorities': responses.filter(r => r.answer.toLowerCase().includes('important') || r.answer.toLowerCase().includes('priority')).slice(0, 5).map(r => r.answer.substring(0, 50) + '...')
+                };
+
+                requirementsGrid.innerHTML = '';
+                
+                Object.entries(categories).forEach(([category, items]) => {
+                    if (items.length > 0) {
+                        const categoryElement = this.createRequirementCategory(category, items);
+                        requirementsGrid.appendChild(categoryElement);
+                    }
+                });
+            }
+
+            createRequirementCategory(title, items) {
+                const category = document.createElement('div');
+                category.className = 'requirement-category';
+                category.innerHTML = `
+                    <div class="category-title">${title}</div>
+                    <div class="category-items">
+                        ${items.map(item => `<div class="category-item">${item}</div>`).join('')}
+                    </div>
+                `;
+                return category;
+            }
+
+            getSampleRequirements() {
+                return `
+                    <div class="requirement-category">
+                        <div class="category-title">Key Features</div>
+                        <div class="category-items">
+                            <div class="category-item">Tenant management system</div>
+                            <div class="category-item">Payment processing</div>
+                            <div class="category-item">Maintenance request tracking</div>
+                            <div class="category-item">Communication center</div>
+                        </div>
+                    </div>
+                    <div class="requirement-category">
+                        <div class="category-title">User Roles</div>
+                        <div class="category-items">
+                            <div class="category-item">Property managers</div>
+                            <div class="category-item">Tenants</div>
+                            <div class="category-item">Property owners</div>
+                            <div class="category-item">Maintenance staff</div>
+                        </div>
+                    </div>
+                    <div class="requirement-category">
+                        <div class="category-title">Integrations</div>
+                        <div class="category-items">
+                            <div class="category-item">WhatsApp messaging</div>
+                            <div class="category-item">Email notifications</div>
+                            <div class="category-item">Accounting software</div>
+                            <div class="category-item">Payment gateways</div>
+                        </div>
+                    </div>
+                    <div class="requirement-category">
+                        <div class="category-title">Priorities</div>
+                        <div class="category-items">
+                            <div class="category-item">User-friendly interface</div>
+                            <div class="category-item">Mobile responsiveness</div>
+                            <div class="category-item">Real-time notifications</div>
+                            <div class="category-item">Data security</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            interactWithMockup(index) {
+                const mockup = this.mockups[index];
+                alert(`🚀 Demo Interactiva\n\n${mockup.title}\n\nEsto abriría una demo completamente interactiva donde puedes:\n${mockup.interactions.join('\n')}\n\n¡Función próximamente disponible!`);
+            }
+
+            downloadMockup(index) {
+                const mockup = this.mockups[index];
+                const specs = this.generateMockupSpecs(mockup);
+                
+                // Create and download a text file with specifications
+                const blob = new Blob([specs], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${mockup.title.replace(/\s+/g, '_')}_specifications.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            generateMockupSpecs(mockup) {
+                return `
+MOCKUP SPECIFICATIONS
+Generated by Digital Architect
+
+Title: ${mockup.title}
+Type: ${mockup.type}
+Generated: ${new Date().toLocaleDateString()}
+
+INTERACTIVE FEATURES:
+${mockup.interactions.map(feature => `- ${feature}`).join('\n')}
+
+TECHNICAL REQUIREMENTS:
+- Responsive design for desktop and mobile
+- Interactive components with state management
+- Real-time data simulation
+- Accessibility compliance (WCAG 2.1)
+- Cross-browser compatibility
+
+USER FLOWS:
+- Primary user journey implementation
+- Secondary actions and edge cases
+- Error handling and validation
+- Success states and confirmations
+
+NEXT STEPS:
+1. Review and approve mockup design
+2. Define detailed user stories
+3. Create technical architecture
+4. Estimate development timeline
+5. Begin development sprint planning
+
+For the complete documentation package, visit:
+${window.location.origin}/payment.html
+                `.trim();
+            }
+        }
+
+        // Initialize the mockup viewer
+        let mockupViewer;
+        document.addEventListener('DOMContentLoaded', () => {
+            mockupViewer = new MockupViewer();
+        });
+    </s

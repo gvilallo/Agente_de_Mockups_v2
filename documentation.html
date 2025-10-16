@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Documentation - Digital Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: #F8F7F4;
+            color: #1C1C1E;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Unna', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            text-decoration: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #8E8E93;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #5E5CE6;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar-title {
+            font-family: 'Unna', serif;
+            font-size: 1.3rem;
+            color: #1C1C1E;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #E8E6E1;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link {
+            padding: 0.75rem 1rem;
+            color: #8E8E93;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(94, 92, 230, 0.1);
+            color: #5E5CE6;
+        }
+
+        .content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .content-section {
+            padding: 3rem;
+            border-bottom: 1px solid #E8E6E1;
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Unna', serif;
+            font-size: 2rem;
+            color: #1C1C1E;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-content {
+            color: #8E8E93;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #5E5CE6;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-description {
+            color: #8E8E93;
+            font-size: 0.95rem;
+        }
+
+        .user-story {
+            background: rgba(94, 92, 230, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #5E5CE6;
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-type {
+            background: #5E5CE6;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .story-priority {
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .story-priority.high {
+            background: rgba(255, 59, 48, 0.1);
+            color: #FF3B30;
+        }
+
+        .story-priority.medium {
+            background: rgba(255, 149, 0, 0.1);
+            color: #FF9500;
+        }
+
+        .story-priority.low {
+            background: rgba(52, 199, 89, 0.1);
+            color: #34C759;
+        }
+
+        .story-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 0.5rem;
+        }
+
+        .story-description {
+            color: #8E8E93;
+            margin-bottom: 1rem;
+        }
+
+        .acceptance-criteria {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .criteria-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .criteria-item {
+            color: #8E8E93;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .criteria-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #34C759;
+            font-weight: 600;
+        }
+
+        .technical-specs {
+            background: #F8F7F4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .specs-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .spec-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 0.85rem;
+            color: #8E8E93;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: #1C1C1E;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, rgba(94, 92, 230, 0.05), rgba(94, 92, 230, 0.02));
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid rgba(94, 92, 230, 0.1);
+            margin-top: 2rem;
+        }
+
+        .download-title {
+            font-family: 'Unna', serif;
+            font-size: 1.5rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .download-description {
+            color: #8E8E93;
+            margin-bottom: 2rem;
+        }
+
+        .download-button {
+            background: #5E5CE6;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-button:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(94, 92, 230, 0.3);
+        }
+
+        .download-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #8E8E93;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .content-section {
+                padding: 2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">Digital Architect</a>
+            <nav class="navigation">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="mockups.html" class="nav-link">Mockups</a>
+                <a href="documentation.html" class="nav-link active">Documentación</a>
+                <a href="payment.html" class="nav-link">Obtener Acceso Completo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title">📋 Documentación</h3>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="sidebar-link active">📊 Vista General</a>
+                <a href="#features" class="sidebar-link">⚡ Características</a>
+                <a href="#user-stories" class="sidebar-link">👥 Historias de Usuario</a>
+                <a href="#technical" class="sidebar-link">🔧 Especificaciones Técnicas</a>
+                <a href="#architecture" class="sidebar-link">🏗️ Arquitectura</a>
+                <a href="#timeline" class="sidebar-link">📅 Cronograma</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section">
+                <h2 class="section-title">
+                    📊 Vista General del Proyecto
+                </h2>
+                <div class="section-content">
+                    <p>Este documento describe los requisitos y especificaciones completas para una solución de software personalizada desarrollada a través de la extracción inteligente de requisitos. El sistema ha sido diseñado basado en conversaciones detalladas con las partes interesadas para garantizar que se aborden todas las necesidades del negocio.</p>
+                    
+                    <div class="technical-specs">
+                        <h4 class="specs-title">🔧 Detalles del Proyecto</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-label">Domain</div>
+                                <div class="spec-value" id="project-domain">Custom Business Solution</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Requirements Extracted</div>
+                                <div class="spec-value" id="requirements-count">25+</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Mockups Generated</div>
+                                <div class="spec-value">4</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">User Roles</div>
+                                <div class="spec-value">3+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="content-section">
+                <h2 class="section-title">
+                    ⚡ Características Principales
+                </h2>
+                <div class="section-content">
+                    <p>Basado en el proceso de extracción de requisitos, las siguientes características principales han sido identificadas como esenciales para la solución:</p>
+                    
+                    <div class="feature-grid" id="features-grid">
+                        <!-- Features will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Stories Section -->
+            <section id="user-stories" class="content-section">
+                <h2 class="section-title">
+                    👥 Historias de Usuario y Criterios de Aceptación
+                </h2>
+                <div class="section-content">
+                    <p>Historias de usuario detalladas con criterios de aceptación, priorizadas por valor de negocio y complejidad de implementación:</p>
+                    
+                    <div id="user-stories-container">
+                        <!-- User stories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specifications -->
+            <section id="technical" class="content-section">
+                <h2 class="section-title">
+                    🔧 Especificaciones Técnicas
+                </h2>
+                <div class="section-content">
+                    <div class="technical-specs">
+                        <h4 class="specs-title">💻 Stack Tecnológico</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-label">Frontend Framework</div>
+                                <div class="spec-value">React/Vue.js</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Backend Framework</div>
+                                <div class="spec-value">Node.js/Python</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Database</div>
+                                <div class="spec-value">PostgreSQL/MongoDB</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Hosting</div>
+                                <div class="spec-value">AWS/Azure</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Authentication</div>
+                                <div class="spec-value">JWT/OAuth 2.0</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">API Design</div>
+                                <div class="spec-value">RESTful/GraphQL</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technical-specs">
+                        <h4 class="specs-title">📐 Estándares de Diseño</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-label">Responsive Design</div>
+                                <div class="spec-value">Mobile First</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Accessibility</div>
+                                <div class="spec-value">WCAG 2.1 AA</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Browser Support</div>
+                                <div class="spec-value">Modern Browsers</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Performance</div>
+                                <div class="spec-value">Core Web Vitals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Section -->
+            <section id="architecture" class="content-section">
+                <h2 class="section-title">
+                    🏗️ Arquitectura del Sistema
+                </h2>
+                <div class="section-content">
+                    <p>El sistema sigue una arquitectura moderna y escalable diseñada para el rendimiento, seguridad y mantenibilidad:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-title">Frontend Architecture</div>
+                            <div class="feature-description">
+                                Component-based architecture with state management, routing, and responsive design patterns. Includes authentication, error handling, and real-time updates.
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-title">Backend Services</div>
+                            <div class="feature-description">
+                                RESTful API design with middleware, validation, and security layers. Includes database integration, caching, and background job processing.
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-title">Database Design</div>
+                            <div class="feature-description">
+                                Optimized schema design with indexing, relationships, and data validation. Includes backup strategies and performance optimization.
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-title">Security & Compliance</div>
+                            <div class="feature-description">
+                                Multi-layer security with encryption, access control, and audit logging. Compliance with data protection regulations and industry standards.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section id="timeline" class="content-section">
+                <h2 class="section-title">
+                    📅 Cronograma de Desarrollo
+                </h2>
+                <div class="section-content">
+                    <p>Fases de desarrollo y cronograma estimado basado en los requisitos extraídos:</p>
+                    
+                    <div class="technical-specs">
+                        <h4 class="specs-title">⏱️ Fases del Proyecto</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-label">Phase 1: Foundation</div>
+                                <div class="spec-value">3-4 weeks</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Phase 2: Core Features</div>
+                                <div class="spec-value">6-8 weeks</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Phase 3: Advanced Features</div>
+                                <div class="spec-value">4-6 weeks</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Phase 4: Testing & Launch</div>
+                                <div class="spec-value">2-3 weeks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-section">
+                        <h3 class="download-title">📥 Paquete Completo de Documentación</h3>
+                        <p class="download-description">
+                            Obtén el paquete completo de documentación incluyendo especificaciones técnicas detalladas, 
+                            documentación de API, esquemas de base de datos y guías de despliegue.
+                        </p>
+                        <a href="payment.html" class="download-button">
+                            Download Full Documentation
+                        </a>
+                        <p class="download-info">
+                            Includes: Technical specs, User stories, API docs, Database design, Deployment guide
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        class DocumentationViewer {
+            constructor() {
+                this.conversationData = null;
+                this.loadData();
+                this.renderContent();
+                this.initializeNavigation();
+            }
+
+            loadData() {
+                const conversationData = localStorage.getItem('conversationData');
+                if (conversationData) {
+                    this.conversationData = JSON.parse(conversationData);
+                }
+            }
+
+            renderContent() {
+                this.renderFeatures();
+                this.renderUserStories();
+                this.updateProjectDetails();
+            }
+
+            renderFeatures() {
+                const featuresGrid = document.getElementById('features-grid');
+                
+                const features = [
+                    {
+                        title: "User Management",
+                        description: "Complete user lifecycle management including registration, authentication, profile management, and role-based access control."
+                    },
+                    {
+                        title: "Dashboard & Analytics",
+                        description: "Interactive dashboard with real-time metrics, customizable widgets, and comprehensive reporting capabilities."
+                    },
+                    {
+                        title: "Communication Hub",
+                        description: "Integrated messaging system with notifications, automated responses, and multi-channel communication support."
+                    },
+                    {
+                        title: "Data Management",
+                        description: "Robust data handling with CRUD operations, advanced search, filtering, and export capabilities."
+                    },
+                    {
+                        title: "Workflow Automation",
+                        description: "Configurable workflows, automated processes, and intelligent task routing based on business rules."
+                    },
+                    {
+                        title: "Integration Platform",
+                        description: "API-first architecture with webhooks, third-party integrations, and data synchronization capabilities."
+                    }
+                ];
+
+                featuresGrid.innerHTML = features.map(feature => `
+                    <div class="feature-card">
+                        <div class="feature-title">${feature.title}</div>
+                        <div class="feature-description">${feature.description}</div>
+                    </div>
+                `).join('');
+            }
+
+            renderUserStories() {
+                const container = document.getElementById('user-stories-container');
+                
+                const userStories = [
+                    {
+                        type: "Feature",
+                        priority: "high",
+                        title: "User Registration and Authentication",
+                        description: "As a new user, I want to create an account and securely log in so that I can access the system's features.",
+                        criteria: [
+                            "User can register with valid email and password",
+                            "System validates email format and password strength",
+                            "User receives confirmation email after registration",
+                            "User can log in with correct credentials",
+                            "System shows appropriate error messages for invalid inputs"
+                        ]
+                    },
+                    {
+                        type: "Feature", 
+                        priority: "high",
+                        title: "Dashboard Data Visualization",
+                        description: "As a system user, I want to view key metrics and data in an interactive dashboard so that I can monitor performance.",
+                        criteria: [
+                            "Dashboard displays relevant metrics based on user role",
+                            "Data updates in real-time or near real-time",
+                            "User can customize dashboard layout",
+                            "Charts and graphs are interactive and responsive",
+                            "Data can be filtered by date range and other parameters"
+                        ]
+                    },
+                    {
+                        type: "Feature",
+                        priority: "medium", 
+                        title: "Communication Notifications",
+                        description: "As a user, I want to receive notifications for important events so that I can stay informed about system activities.",
+                        criteria: [
+                            "User receives notifications for relevant events",
+                            "Notifications can be delivered via multiple channels",
+                            "User can configure notification preferences",
+                            "Notifications are marked as read when viewed",
+                            "System maintains notification history"
+                        ]
+                    },
+                    {
+                        type: "Feature",
+                        priority: "medium",
+                        title: "Data Export and Reporting",
+                        description: "As an administrator, I want to export data and generate reports so that I can analyze system performance.",
+                        criteria: [
+                            "User can export data in multiple formats (CSV, PDF, Excel)",
+                            "Reports can be scheduled for automatic generation",
+                            "Data export respects user permissions and access levels",
+                            "Export process shows progress and completion status",
+                            "System maintains export history and logs"
+                        ]
+                    }
+                ];
+
+                container.innerHTML = userStories.map(story => `
+                    <div class="user-story">
+                        <div class="story-header">
+                            <span class="story-type">${story.type}</span>
+                            <span class="story-priority ${story.priority}">${story.priority.toUpperCase()}</span>
+                        </div>
+                        <div class="story-title">${story.title}</div>
+                        <div class="story-description">${story.description}</div>
+                        <div class="acceptance-criteria">
+                            <div class="criteria-title">Acceptance Criteria:</div>
+                            <ul class="criteria-list">
+                                ${story.criteria.map(criterion => `
+                                    <li class="criteria-item">${criterion}</li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateProjectDetails() {
+                if (this.conversationData) {
+                    const domainElement = document.getElementById('project-domain');
+                    const requirementsElement = document.getElementById('requirements-count');
+                    
+                    if (domainElement) {
+                        const domain = this.conversationData.domain || 'custom';
+                        const domainNames = {
+                            'real_estate': 'Real Estate Management',
+                            'healthcare': 'Healthcare Solutions', 
+                            'custom': 'Custom Business Solution'
+                        };
+                        domainElement.textContent = domainNames[domain] || 'Custom Business Solution';
+                    }
+                    
+                    if (requirementsElement) {
+                        const count = this.conversationData.knowledge?.length || 25;
+                        requirementsElement.textContent = count + '+';
+                    }
+                }
+            }
+
+            initializeNavigation() {
+                // Smooth scrolling for sidebar links
+                document.querySelectorAll('.sidebar-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                            
+                            // Update active link
+                            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+                        }
+                    });
+                });
+
+                // Update active link on scroll
+                window.addEventListener('scroll', () => {
+                    const sections = document.querySelectorAll('.content-section');
+                    const scrollPosition = window.scrollTop + 200;
+                    
+                    sections.forEach(section => {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.offsetHeight;
+                        const sectionId = section.getAttribute('id');
+                        
+                        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                            document.querySelectorAll('.sidebar-link').forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${sectionId}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // Initialize the documentation viewer
+        document.addEventListener('DOMContentLoaded', () => {
+            new DocumentationViewer();
+        });
+    <

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Architect - Intelligent Mockup Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: #F8F7F4;
+            color: #1C1C1E;
+            line-height: 1.6;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #F8F7F4 0%, #E8E6E1 100%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Unna', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #8E8E93;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: #8E8E93;
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            background: #5E5CE6;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(94, 92, 230, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(45deg, rgba(94, 92, 230, 0.1), rgba(94, 92, 230, 0.05));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-card:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .domain-selection {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Unna', serif;
+            font-size: 2.5rem;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #8E8E93;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .domain-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-color: #5E5CE6;
+        }
+
+        .domain-card.selected {
+            border-color: #5E5CE6;
+            background: linear-gradient(135deg, rgba(94, 92, 230, 0.05), rgba(94, 92, 230, 0.02));
+        }
+
+        .domain-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .domain-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            margin-bottom: 0.5rem;
+        }
+
+        .domain-description {
+            color: #8E8E93;
+            font-size: 0.95rem;
+        }
+
+        .chat-interface {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .chat-interface.active {
+            display: block;
+        }
+
+        .chat-header {
+            background: #5E5CE6;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .chat-progress {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            height: 500px;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .message.agent {
+            flex-direction: row;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .message.agent .message-avatar {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: #8E8E93;
+            color: white;
+        }
+
+        .message-content {
+            background: #F8F7F4;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            max-width: 70%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .message.user .message-content {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        .message-text {
+            line-height: 1.5;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8E8E93;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #8E8E93;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .chat-input-container {
+            border-top: 1px solid #E8E6E1;
+            padding: 1.5rem 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 2px solid #E8E6E1;
+            border-radius: 24px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #5E5CE6;
+        }
+
+        .send-button {
+            background: #5E5CE6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .send-button:hover {
+            background: #4A48B8;
+            transform: scale(1.05);
+        }
+
+        .knowledge-extraction {
+            background: rgba(94, 92, 230, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #5E5CE6;
+        }
+
+        .knowledge-title {
+            font-weight: 600;
+            color: #1C1C1E;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .knowledge-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .knowledge-tag {
+            background: white;
+            color: #5E5CE6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            border: 1px solid #5E5CE6;
+        }
+
+        .mockup-generation {
+            text-align: center;
+            padding: 4rem 0;
+            display: none;
+        }
+
+        .mockup-generation.active {
+            display: block;
+        }
+
+        .generation-progress {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E8E6E1;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5E5CE6, #4A48B8);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .mockup-button {
+            background: #5E5CE6;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        .mockup-button:hover {
+            background: #4A48B8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(94, 92, 230, 0.3);
+        }
+
+        .mockup-button.secondary {
+            background: transparent;
+            color: #5E5CE6;
+            border: 2px solid #5E5CE6;
+        }
+
+        .mockup-button.secondary:hover {
+            background: #5E5CE6;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .domain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-messages {
+                height: 400px;
+                padding: 1rem;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .chat-input-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Arquitecto Digital</h1>
+                <p class="hero-subtitle">Generador Inteligente de Mockups</p>
+                <p class="hero-description">
+                    Experimenta el futuro del desarrollo de software. Nuestro agente impulsado por IA extrae los requisitos de tu negocio a través de una conversación inteligente y genera mockups interactivos que dan vida a tu visión.
+                </p>
+                <a href="#domain-selection" class="cta-button">Comenzar tu Proyecto</a>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="floating-card">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏢</div>
+                        <div style="font-weight: 600;">Bienes Raíces</div>
+                        <div style="font-size: 0.9rem; color: #8E8E93;">Gestión de Propiedades</div>
+                    </div>
+                    <div class="floating-card">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏥</div>
+                        <div style="font-weight: 600;">Salud</div>
+                        <div style="font-size: 0.9rem; color: #8E8E93;">Práctica Médica</div>
+                    </div>
+                    <div class="floating-card">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚙️</div>
+                        <div style="font-weight: 600;">Solución Personalizada</div>
+                        <div style="font-size: 0.9rem; color: #8E8E93;">Adaptada para Ti</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Domain Selection -->
+        <section id="domain-selection" class="domain-selection">
+            <h2 class="section-title">Elige tu Dominio</h2>
+            <p class="section-subtitle">
+                Selecciona el área de tu negocio para comenzar el proceso de extracción inteligente de requisitos
+            </p>
+
+            <div class="domain-grid">
+                <div class="domain-card" data-domain="real_estate">
+                    <div class="domain-icon">🏢</div>
+                    <div class="domain-name">Bienes Raíces</div>
+                    <div class="domain-description">
+                        Gestión de propiedades, comunicación con inquilinos y operaciones inmobiliarias
+                    </div>
+                </div>
+
+                <div class="domain-card" data-domain="healthcare">
+                    <div class="domain-icon">🏥</div>
+                    <div class="domain-name">Salud</div>
+                    <div class="domain-description">
+                        Gestión de prácticas médicas, atención al paciente y operaciones de salud
+                    </div>
+                </div>
+
+                <div class="domain-card" data-domain="custom">
+                    <div class="domain-icon">⚙️</div>
+                    <div class="domain-name">Solución Personalizada</div>
+                    <div class="domain-description">
+                        Solución empresarial adaptada para tu industria y requisitos específicos
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div id="chat-interface" class="chat-interface">
+                <div class="chat-header">
+                    <div class="chat-title">🤖 Agente Arquitecto Digital</div>
+                    <div class="chat-progress">
+                        <span id="question-counter">0</span> / <span id="total-questions">20</span> preguntas
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message agent">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                ¡Hola! Soy tu agente Arquitecto Digital. Te ayudaré a extraer tus requisitos a través de una conversación inteligente. 
+                                Comencemos entendiendo mejor tu negocio. Por favor, cuéntame sobre los principales desafíos u objetivos de tu empresa.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator">
+                    <span>El agente está escribiendo</span>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Escribe tu respuesta..." disabled>
+                    <button class="send-button" id="send-button" disabled>→</button>
+                </div>
+            </div>
+
+            <!-- Knowledge Extraction Display -->
+            <div id="knowledge-extraction" class="knowledge-extraction" style="display: none;">
+                <div class="knowledge-title">
+                    📊 Conocimiento Extraído
+                </div>
+                <div class="knowledge-items" id="knowledge-items">
+                    <!-- Knowledge tags will be added here -->
+                </div>
+            </div>
+
+            <!-- Mockup Generation -->
+            <div id="mockup-generation" class="mockup-generation">
+                <div class="generation-progress">
+                    <h3>🎨 Generando tus Mockups</h3>
+                    <p>Basándome en nuestra conversación, estoy creando mockups interactivos adaptados a tus requisitos...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div id="generation-status">Analizando requisitos...</div>
+                </div>
+                
+                <div id="mockup-actions" style="display: none;">
+                    <a href="mockups.html" class="mockup-button">Ver Mockups Generados</a>
+                    <a href="documentation.html" class="mockup-button secondary">Ver Documentación</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="domain-knowledge.js"></script>
+    <script src="mockup-generator.js"></script>
+    <scri
